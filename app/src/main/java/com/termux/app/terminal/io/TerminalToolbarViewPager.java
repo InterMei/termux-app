@@ -61,7 +61,7 @@ public class TerminalToolbarViewPager {
 
             } else {
                 layout = inflater.inflate(R.layout.view_terminal_toolbar_text_input, collection, false);
-                final EditText editText = layout.findViewById(R.id.terminal_toolbar_text_input_);
+                final EditText editText = layout.findViewById(R.id.terminal_toolbar_text_input);
 
                 final float[] downX = {0};
 final int swipeThreshold = (int) (48 * mActivity.getResources().getDisplayMetrics().density);
