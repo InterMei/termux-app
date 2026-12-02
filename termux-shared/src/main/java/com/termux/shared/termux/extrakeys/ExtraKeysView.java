@@ -413,7 +413,7 @@ public final class ExtraKeysView extends GridLayout {
                 }
 
                 button.setText(buttonInfo.getDisplay());
-                button.setTextColor(mButtonTextColor);
+                button.setTextColor(EXTRA_KEY_COLORS[(row * getColumnCount() + col) % EXTRA_KEY_COLORS.length]);
                 button.setAllCaps(mButtonTextAllCaps);
                 button.setPadding(0, 0, 0, 0);
 
