@@ -74,7 +74,10 @@ import com.termux.shared.theme.ThemeUtils;
  * leave the rest to the super class.
  */
 public final class ExtraKeysView extends GridLayout {
-
+    private static final int[] EXTRA_KEY_COLORS = {
+        0xFFFB4934, 0xFFFE8019, 0xFFFABD2F, 0xFFB8BB26,
+        0xFF8EC07C, 0xFF83A598, 0xFFD3869B
+    };
     /** The client for the {@link ExtraKeysView}. */
     public interface IExtraKeysView {
 
