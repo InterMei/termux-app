@@ -61,9 +61,30 @@ public class TerminalToolbarViewPager {
 
             } else {
                 layout = inflater.inflate(R.layout.view_terminal_toolbar_text_input, collection, false);
-                final EditText editText = layout.findViewById(R.id.terminal_toolbar_text_input);
+                final EditText editText = layout.findViewById(R.id.terminal_toolbar_text_input_);
 
-               
+                final float[] downX = {0};
+final int swipeThreshold = (int) (48 * mActivity.getResources().getDisplayMetrics().density);
+editText.setOnTouchListener((v, event) -> {
+    switch (event.getActionMasked()) {
+        case MotionEvent.ACTION_DOWN:
+            downX[0] = event.getRawX();
+            v.getParent().requestDisallowInterceptTouchEvent(true);
+            break;
+        case MotionEvent.ACTION_MOVE:
+            if (Math.abs(event.getRawX() - downX[0]) > swipeThreshold)
+                v.getParent().requestDisallowInterceptTouchEvent(false);
+            break;
+        case MotionEvent.ACTION_UP:
+            if (Math.abs(event.getRawX() - downX[0]) <= swipeThreshold) {
+                v.requestFocus();
+                InputMethodManager imm = (InputMethodManager) mActivity.getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (imm != null) imm.showSoftInput(v, InputMethodManager.SHOW_IMPLICIT);
+            }
+            break;
+    }
+    return false;
+});
                 
                 if (mSavedTextInput != null) {
                     editText.setText(mSavedTextInput);
